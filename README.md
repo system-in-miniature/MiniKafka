@@ -148,6 +148,25 @@ The implementation follows concepts documented in Apache Kafka's official
 [producer configuration](https://kafka.apache.org/43/configuration/producer-configs/)
 and [broker configuration](https://kafka.apache.org/43/configuration/broker-configs/).
 
+## Verification & Benchmarks
+
+On 2026-08-04, `.venv/bin/python -m pytest` completed with **121 passed,
+0 skipped, and 0 failed**.
+
+Under the dated local protocol:
+
+- producer batching increased median throughput from **13,985 msg/s** at one
+  record per batch to **219,266 msg/s** at 1,024 records, a **15.68x** gain;
+- RF=2 with real follower fetch/write and `acks=all` delivered **0.65x** the
+  RF=1 leader-ack throughput;
+- aggregate throughput at 4 and 8 partitions was **0.98x** and **1.01x** the
+  one-partition rate, showing no material scale-up in the single-process
+  asyncio harness.
+
+See the [benchmark protocol](bench/PROTOCOL.md) and
+[dated report](bench/results/2026-08-04/report.md). This is a methodology
+benchmark of an educational kernel; it makes no absolute-value claims.
+
 ## Repository boundary
 
 The reference implementation, mechanism tutorial, and reconstruction Journey
