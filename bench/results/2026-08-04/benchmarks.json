@@ -1,0 +1,174 @@
+{
+  "benchmark": "MiniKafka educational-methodology benchmark",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "logical_cpu_count": 20,
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nAddress sizes:                           39 bits physical, 48 bits virtual\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nThread(s) per core:                      2\nCore(s) per socket:                      10\nSocket(s):                               1\nNUMA node(s):                            1\nVendor ID:                               GenuineIntel\nCPU family:                              6\nModel:                                   154\nModel name:                              12th Gen Intel(R) Core(TM) i7-12700H\nStepping:                                3\nCPU MHz:                                 2687.998\nBogoMIPS:                                5375.99\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               480 KiB\nL1i cache:                               320 KiB\nL2 cache:                                12.5 MiB\nL3 cache:                                24 MiB\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Vulnerable: No microcode\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities",
+    "memory_total_kib": 16374428,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+    "power_state": "unknown; governor, host load, thermal state, and AC/battery state were not controlled",
+    "python_version": "3.12.2",
+    "wsl2": true
+  },
+  "experiments": {
+    "consumer_catchup": {
+      "max_msg_s": 54660.40222095729,
+      "median_msg_s": 52388.28087825522,
+      "messages": 100000,
+      "min_msg_s": 44226.920742955306,
+      "samples_msg_s": [
+        54660.40222095729,
+        52698.30973650333,
+        52388.28087825522,
+        44226.920742955306,
+        51029.793454401435
+      ],
+      "spread_mad_msg_s": 1358.4874238537814
+    },
+    "partition_parallelism": [
+      {
+        "max_msg_s": 212524.64651731408,
+        "median_msg_s": 196106.34815127004,
+        "min_msg_s": 177416.0731380698,
+        "partitions": 1,
+        "samples_msg_s": [
+          212524.64651731408,
+          181008.61662863518,
+          177416.0731380698,
+          196106.34815127004,
+          196551.21713371476
+        ],
+        "spread_mad_msg_s": 15097.731522634858
+      },
+      {
+        "max_msg_s": 210919.35034276187,
+        "median_msg_s": 193121.6946239169,
+        "min_msg_s": 176451.010114715,
+        "partitions": 4,
+        "samples_msg_s": [
+          210919.35034276187,
+          193250.40637301342,
+          193121.6946239169,
+          176451.010114715,
+          186461.4998815215
+        ],
+        "spread_mad_msg_s": 6660.194742395397
+      },
+      {
+        "max_msg_s": 200396.40174382098,
+        "median_msg_s": 198066.50868274248,
+        "min_msg_s": 177393.61544437503,
+        "partitions": 8,
+        "samples_msg_s": [
+          198066.50868274248,
+          198948.77719968552,
+          180266.15686288924,
+          177393.61544437503,
+          200396.40174382098
+        ],
+        "spread_mad_msg_s": 2329.893061078503
+      }
+    ],
+    "producer_batch_size": [
+      {
+        "batch_messages": 1,
+        "max_msg_s": 14244.528810450582,
+        "median_msg_s": 13984.977470884134,
+        "min_msg_s": 13799.607702893836,
+        "samples_msg_s": [
+          14053.618471783948,
+          13799.607702893836,
+          13878.719670674278,
+          13984.977470884134,
+          14244.528810450582
+        ],
+        "spread_mad_msg_s": 106.25780020985621
+      },
+      {
+        "batch_messages": 16,
+        "max_msg_s": 116179.66326197823,
+        "median_msg_s": 105003.80294191497,
+        "min_msg_s": 97755.58802232207,
+        "samples_msg_s": [
+          105965.64039860212,
+          105003.80294191497,
+          100043.39287605313,
+          116179.66326197823,
+          97755.58802232207
+        ],
+        "spread_mad_msg_s": 4960.410065861841
+      },
+      {
+        "batch_messages": 128,
+        "max_msg_s": 190738.92662073422,
+        "median_msg_s": 185940.1807150543,
+        "min_msg_s": 185154.08713566832,
+        "samples_msg_s": [
+          185940.1807150543,
+          185154.08713566832,
+          186612.91084048548,
+          190738.92662073422,
+          185207.8607852756
+        ],
+        "spread_mad_msg_s": 732.3199297786923
+      },
+      {
+        "batch_messages": 1024,
+        "max_msg_s": 227228.64942210578,
+        "median_msg_s": 219266.05657141536,
+        "min_msg_s": 173360.06843842554,
+        "samples_msg_s": [
+          210286.03707968714,
+          173360.06843842554,
+          227228.64942210578,
+          223296.8387405637,
+          219266.05657141536
+        ],
+        "spread_mad_msg_s": 7962.5928506904165
+      }
+    ],
+    "replication_factor": [
+      {
+        "ack_mode": "leader",
+        "max_msg_s": 200139.1299731739,
+        "median_msg_s": 189454.48948051126,
+        "min_msg_s": 180583.84619993938,
+        "replication_factor": 1,
+        "samples_msg_s": [
+          189454.48948051126,
+          192356.50574949765,
+          187860.98366859445,
+          200139.1299731739,
+          180583.84619993938
+        ],
+        "spread_mad_msg_s": 2902.0162689863937
+      },
+      {
+        "ack_mode": "all",
+        "max_msg_s": 126972.94166564266,
+        "median_msg_s": 122664.5280769508,
+        "min_msg_s": 115991.88398638454,
+        "replication_factor": 2,
+        "samples_msg_s": [
+          125084.68639949398,
+          115991.88398638454,
+          126972.94166564266,
+          120255.2906240582,
+          122664.5280769508
+        ],
+        "spread_mad_msg_s": 2420.1583225431823
+      }
+    ]
+  },
+  "generated_at": "2026-08-04T19:41:52.034821+00:00",
+  "git_commit": "f07dd8c01f16c33219d85a39bfb7b9bfe6d0e79e",
+  "protocol": {
+    "measured_rounds": 5,
+    "payload_bytes": 64,
+    "throughput_spread": "median absolute deviation (MAD)",
+    "warmup_rounds": 1
+  },
+  "schema_version": 1,
+  "scope_warning": "\u6559\u5b66\u5b9e\u73b0\u7684\u65b9\u6cd5\u8bba\u57fa\u51c6\uff0c\u4e0d\u4e0e\u751f\u4ea7\u7cfb\u7edf\u5bf9\u6bd4\u7edd\u5bf9\u503c"
+}
