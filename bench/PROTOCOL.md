@@ -1,6 +1,8 @@
 # MiniKafka benchmark protocol
 
-> 教学实现的方法论基准，不与生产系统对比绝对值。绝对数字只记录当前机器；核心产出是同一实现、同一 harness 下的相对对比。
+> Methodology evidence for an educational implementation. Absolute values only
+> record this machine; the primary output is relative comparison within the
+> same implementation and harness, not production Kafka performance.
 
 ## Environment disclosure
 
@@ -21,3 +23,5 @@ Every result JSON embeds the CPU model and full `lscpu` output, logical CPU coun
 ## Correctness and artifacts
 
 The harness verifies the final record count per partition and the exact 100,000-message consumer count. It writes `bench/results/<date>/benchmarks.json` and `report.md`. Rerun from the repository root with `bash bench/run_all.sh --date YYYY-MM-DD`.
+
+> [Chinese edition](PROTOCOL.zh-CN.md)

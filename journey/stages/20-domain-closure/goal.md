@@ -76,7 +76,7 @@ Individually correct features can still violate one another when transactions, r
 
 ### Runtime mental model
 
-The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state.
+The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state. The dated harness makes the same trade-off observable: batching reached 15.68x the single-record rate, while RF=2 follower fetch/write with `acks=all` delivered 0.65x the RF=1 leader-ack throughput.
 
 ### Mechanism blocks
 
@@ -98,7 +98,7 @@ Domain closure means shared invariants survive composition. Transactional writes
 
 ##### Runtime role
 
-The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state.
+The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state. The dated harness makes the same trade-off observable: batching reached 15.68x the single-record rate, while RF=2 follower fetch/write with `acks=all` delivered 0.65x the RF=1 leader-ack throughput.
 
 ##### Statement understanding
 
@@ -201,7 +201,7 @@ assert len(log.closed_segments) >= 3
 
 ### 运行时心智模型
 
-Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。
+Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。
 
 ### 机制板块
 
@@ -223,7 +223,7 @@ Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker�
 
 ##### 在运行时做什么
 
-Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。
+Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。
 
 ##### 关键语句理解
 

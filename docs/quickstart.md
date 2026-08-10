@@ -1,6 +1,6 @@
 # Quick Start
 
-> English · [中文快速开始](zh/index.md)
+> English · [中文快速开始](zh/quickstart.md)
 
 Install MiniKafka and run one deterministic failure experiment before reading
 the architecture and behavior references.

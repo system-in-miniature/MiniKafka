@@ -496,13 +496,13 @@ assert len(log.closed_segments) >= 3
 
 ### 运行时心智模型
 
-Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。
+Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。
 
 ### 机制板块
 
 #### 跨机制领域闭环机制
 
-Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。
+Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。
 
 ??? note "文件差异：src/minikafka/consumer/group.py"
     ```diff
@@ -1025,7 +1025,7 @@ Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker�
 
 **在运行时做什么**
 
-Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。
+Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。
 
 **关键语句理解**
 

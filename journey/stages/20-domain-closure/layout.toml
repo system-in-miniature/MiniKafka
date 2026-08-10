@@ -4,8 +4,8 @@ failure_files = ["tests/log/test_retention.py", "tests/test_final_acceptance.py"
 id = "mechanism"
 title_en = "Cross-mechanism domain closure mechanism"
 title_zh = "跨机制领域闭环机制"
-summary_en = "The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state."
-summary_zh = "Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。"
+summary_en = "The cluster routes transactional appends through replicated acknowledgement, replica reads consult commit markers, retention advances one log-start boundary, and restart restores metadata, offsets, producer, and transaction state. The dated harness makes the same trade-off observable: batching reached 15.68x the single-record rate, while RF=2 follower fetch/write with `acks=all` delivered 0.65x the RF=1 leader-ack throughput."
+summary_zh = "Cluster 让事务 Append 经过复制确认；Replica Read 查询 Commit Marker；Retention 推进唯一 Log Start Boundary；Restart 恢复 Metadata、Offset、Producer 与 Transaction State。带日期的 Harness 让同一取舍可见：Batching 达到单条速率的 15.68 倍，而 RF=2 Follower Fetch/Write 加 `acks=all` 的吞吐为 RF=1 Leader Ack 的 0.65 倍。"
 files = ["src/minikafka/consumer/group.py", "src/minikafka/core/cluster.py", "src/minikafka/labs/leader_failure.py", "src/minikafka/labs/rebalance.py", "src/minikafka/log/compaction.py", "src/minikafka/log/partition_log.py", "src/minikafka/log/retention.py", "src/minikafka/producer/state.py", "src/minikafka/replication/replica_set.py", "src/minikafka/transaction/manager.py"]
 
 [[blocks]]

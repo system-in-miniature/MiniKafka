@@ -134,6 +134,21 @@ TLS/SASL/ACL、配额、机架感知放置、分层存储、Kafka Connect、Kafk
 完整的分级比较及相关 Kafka 配置与 KIP 参考，请参阅
 [MiniKafka → Kafka 映射](docs/zh/kafka-mapping.md)。
 
+## 验证与基准
+
+在 2026-08-10 当前候选树上，完整测试为 **121 passed、0 failed**。
+
+带日期的本地方法论协议显示：Batch 从 1 条增至 1,024 条时，Median Throughput
+从 **13,985 msg/s** 提升至 **219,266 msg/s（15.68 倍）**；RF=2 执行真实
+Follower Fetch/Write 并使用 `acks=all` 时，吞吐为 RF=1 Leader Ack 的
+**0.65 倍**。Harness 在每轮校验分区最终 Record Count，并对 Consumer Catch-up
+校验精确 100,000 条消息。
+
+参见[中文基准入口](bench/README.zh-CN.md)、
+[中文协议](bench/PROTOCOL.zh-CN.md)、
+[中文报告](bench/results/2026-08-04/report.zh-CN.md)和原始 `benchmarks.json`。
+这些数字不代表 Apache Kafka 或生产 Broker 容量。
+
 本实现遵循 Apache Kafka 官方文档中记录的
 [日志实现](https://kafka.apache.org/43/implementation/log/)、
 [消息格式](https://kafka.apache.org/43/implementation/message-format/)、

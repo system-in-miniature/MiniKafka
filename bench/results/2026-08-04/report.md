@@ -1,6 +1,8 @@
 # MiniKafka benchmark report
 
-> 教学实现的方法论基准，不与生产系统对比绝对值。绝对数字仅记录本机表现，核心结论是同一 harness 下的相对对比。
+> Methodology evidence for an educational implementation. Absolute values only
+> record this machine; conclusions emphasize relative comparisons within the
+> same harness, not production Kafka performance.
 
 ## Environment
 

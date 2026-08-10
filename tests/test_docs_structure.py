@@ -9,7 +9,7 @@ ENGLISH_CORE = (
     Path("docs/behavior-matrix.md"),
 )
 CHINESE_CORE = (
-    Path("docs/zh/index.md"),
+    Path("docs/zh/quickstart.md"),
     Path("docs/zh/architecture.md"),
     Path("docs/zh/kafka-mapping.md"),
     Path("docs/zh/labs-guide.md"),
@@ -29,14 +29,15 @@ class DocumentationStructureTest(unittest.TestCase):
         self.assertNotIn("uv sync", home)
         self.assertIn("quickstart.md", home)
         self.assertIn("zh/index.md", home)
-        self.assertIn("- Home / 首页: index.md", nav)
+        self.assertIn("- Home: index.md", nav)
+        self.assertIn("- 中文首页: zh/index.md", nav)
         self.assertIn("- Quick Start: quickstart.md", nav)
-        self.assertIn("- 快速开始: zh/index.md", nav)
+        self.assertIn("- 快速开始: zh/quickstart.md", nav)
 
     def test_only_quick_starts_have_language_switches(self) -> None:
         english_quickstart = self._read(ENGLISH_CORE[0])
         chinese_quickstart = self._read(CHINESE_CORE[0])
-        self.assertIn("> English · [中文快速开始](zh/index.md)", english_quickstart)
+        self.assertIn("> English · [中文快速开始](zh/quickstart.md)", english_quickstart)
         self.assertIn(
             "> [English quick start](../quickstart.md) · 中文快速开始",
             chinese_quickstart,
